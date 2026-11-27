@@ -1,0 +1,42 @@
+# -----------------------------------------------------------------------------
+# .gitignore - projet QLOG SMQ
+# Objectif : ne jamais versionner les secrets, les journaux, les fichiers
+# uploades et les dumps de base de donnees.
+# -----------------------------------------------------------------------------
+
+# --- Secret unique : le fichier .env (exclu plus bas) ---
+# connexiondb.php, config_mail_smq.php et env_smq.php ne contiennent plus aucun
+# mot de passe (ils lisent le .env) : ils sont versionnes normalement.
+
+# --- Dump complet de la base (donnees reelles) ---
+# Les scripts de migration et d'insertion restent versionnes ;
+# seul le dump complet est exclu.
+siganac.sql
+si_anac.sql
+**/siganac.sql
+
+# --- Journaux et erreurs ---
+logs/
+**/logs/
+*.log
+
+# --- Fichiers uploades par les utilisateurs ---
+uploads/
+**/uploads/
+BACKEND/uploads/
+public/uploads/
+
+# --- Sauvegardes et fichiers temporaires ---
+*.bak
+*.tmp
+*.swp
+~$*
+Thumbs.db
+.DS_Store
+
+# --- Environnement local (secrets) ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
